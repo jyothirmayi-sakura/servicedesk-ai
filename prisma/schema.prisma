@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Ticket {
+  id              String     @id @default(cuid())
+  number          Int        @unique @default(autoincrement())
+  title           String
+  description     String
+  impact          Int
+  urgency         Int
+  priority        Int
+  status          String     @default("New")
+  category        String?
+  createdBy       String
+  assignedTo      String?
+  slaDueAt        DateTime
+  resolutionNotes String?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  notes           WorkNote[]
+}
+
+model WorkNote {
+  id        String   @id @default(cuid())
+  ticketId  String
+  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author    String
+  body      String
+  createdAt DateTime @default(now())
+}
