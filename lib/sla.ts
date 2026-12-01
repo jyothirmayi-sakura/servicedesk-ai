@@ -33,3 +33,7 @@ export function isSlaBreached(slaDueAt: Date, status: string, now: Date = new Da
   if (status === "Resolved" || status === "Closed") return false;
   return now.getTime() > slaDueAt.getTime();
 }
+
+export const STATUSES = ["New", "In Progress", "On Hold", "Resolved", "Closed"] as const;
+export type Status = (typeof STATUSES)[number];
+

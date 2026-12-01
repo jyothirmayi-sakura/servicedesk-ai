@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { addWorkNote, updateTicketStatus, STATUSES } from "@/app/actions/ticket-updates";
+import { addWorkNote, updateTicketStatus } from "@/app/actions/ticket-updates";
+import { STATUSES } from "@/lib/sla";
 
 export default function TicketControls({
   ticketId,

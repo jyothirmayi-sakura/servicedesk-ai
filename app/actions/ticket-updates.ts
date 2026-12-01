@@ -2,9 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
-
-export const STATUSES = ["New", "In Progress", "On Hold", "Resolved", "Closed"] as const;
-export type Status = (typeof STATUSES)[number];
+import { STATUSES, type Status } from "@/lib/sla";
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
 
